@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play, Clock, PlugZap, Smartphone } from "lucide-react";
 import PhoneMockup from "./PhoneMockup";
 
 export default function Hero() {
@@ -112,15 +112,32 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="flex items-center gap-8 mt-10">
+          <div className="flex flex-wrap items-start gap-x-7 gap-y-5 mt-10">
             {[
-              { value: "24/7", label: "Monitoreo continuo" },
-              { value: "iOS", label: "App nativa en tu bolsillo" },
-              { value: "Cloud", label: "Sin grabadoras ni servidores" },
-            ].map(({ value, label }) => (
-              <div key={label}>
-                <div className="text-2xl font-black text-[#38BDF8]">{value}</div>
-                <div className="text-xs text-[#6B7280] max-w-[110px]">{label}</div>
+              {
+                icon: Clock,
+                title: "24/7",
+                desc: "Monitoreo continuo, sin pausas",
+              },
+              {
+                icon: PlugZap,
+                title: "Sin cambiar tus cámaras",
+                desc: "Nos conectamos a las que ya tienes",
+              },
+              {
+                icon: Smartphone,
+                title: "Siempre contigo",
+                desc: "Seguridad desde tu dispositivo",
+              },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="flex items-start gap-3 max-w-[180px]">
+                <div className="w-9 h-9 rounded-xl bg-[#0C2840] border border-[#38BDF8]/30 flex items-center justify-center flex-shrink-0">
+                  <Icon className="w-5 h-5 text-[#38BDF8]" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-white leading-tight">{title}</div>
+                  <div className="text-xs text-[#6B7280] leading-snug mt-0.5">{desc}</div>
+                </div>
               </div>
             ))}
           </div>

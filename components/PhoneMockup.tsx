@@ -234,18 +234,20 @@ export default function PhoneMockup() {
         </div>
       </div>
 
-      {/* Floating push notification */}
-      <div className="absolute -bottom-5 -right-8 bg-[#1F2937] border border-[#374151] rounded-2xl p-3 w-52 shadow-2xl float-animation">
-        <div className="flex items-start gap-2">
-          <div className="w-8 h-8 bg-[#38BDF8]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+      {/* Floating push notification — incoming banner above the phone */}
+      <div className="hidden md:block absolute bottom-full left-1/2 -translate-x-1/2 mb-5 w-64 bg-[#1F2937]/95 backdrop-blur-md border border-[#374151] rounded-2xl p-3 shadow-2xl float-animation z-40">
+        <div className="flex items-start gap-2.5">
+          <div className="w-9 h-9 bg-[#38BDF8]/20 rounded-lg flex items-center justify-center flex-shrink-0">
             <Bell className="w-4 h-4 text-[#38BDF8]" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-white">Vigix.AI</p>
-            <p className="text-[9px] text-[#9CA3AF] leading-tight">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-bold text-white">Vigix.AI</p>
+              <p className="text-[9px] text-[#6B7280]">ahora</p>
+            </div>
+            <p className="text-[10px] text-[#9CA3AF] leading-snug mt-0.5">
               Persona detectada en Entrada Principal. Toca para ver el clip.
             </p>
-            <p className="text-[8px] text-[#6B7280] mt-1">ahora</p>
           </div>
         </div>
       </div>

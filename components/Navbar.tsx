@@ -32,8 +32,8 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-8 text-sm text-[#9CA3AF]">
           <a href="#features" className="hover:text-white transition-colors">Funciones</a>
-          <a href="#servicio" className="hover:text-white transition-colors">Información del servicio</a>
           <a href="#ofrecemos" className="hover:text-white transition-colors">Qué ofrecemos</a>
+          <a href="#contacto" className="hover:text-white transition-colors">Dudas</a>
           <a href="#contacto" className="hover:text-white transition-colors">Contáctanos</a>
         </div>
 
