@@ -12,7 +12,7 @@ export default function CTA() {
   };
 
   return (
-    <section id="demo" className="py-28 px-6 relative overflow-hidden">
+    <section id="contacto" className="py-28 px-6 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-[#0D1117]" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/30 to-transparent" />

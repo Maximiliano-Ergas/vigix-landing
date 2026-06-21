@@ -32,12 +32,13 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-8 text-sm text-[#9CA3AF]">
           <a href="#features" className="hover:text-white transition-colors">Funciones</a>
-          <a href="#how" className="hover:text-white transition-colors">Cómo funciona</a>
-          <a href="#stats" className="hover:text-white transition-colors">Resultados</a>
+          <a href="#servicio" className="hover:text-white transition-colors">Información del servicio</a>
+          <a href="#ofrecemos" className="hover:text-white transition-colors">Qué ofrecemos</a>
+          <a href="#contacto" className="hover:text-white transition-colors">Contáctanos</a>
         </div>
 
         <a
-          href="#demo"
+          href="#contacto"
           className="bg-[#38BDF8] text-[#111827] font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-[#7DD3FC] transition-all duration-200 hover:shadow-lg hover:shadow-[#38BDF8]/30"
         >
           Solicitar demo

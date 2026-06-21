@@ -43,7 +43,7 @@ export default function Stats() {
   }, []);
 
   return (
-    <section id="stats" className="py-28 px-6 relative" ref={ref}>
+    <section id="ofrecemos" className="py-28 px-6 relative" ref={ref}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(56,189,248,0.05),transparent)]" />
 
       <div className="max-w-6xl mx-auto relative">
