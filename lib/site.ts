@@ -19,9 +19,10 @@ export const site = {
   contactEmail: "hola@vigix.ai",
 
   // Correo que RECIBE los leads del formulario (puede ser distinto al público).
-  // El formulario usa FormSubmit: el primer envío manda un correo de activación
-  // a esta casilla — hay que hacer clic en "Activate" una vez para que funcione.
-  leadsEmail: "jergash@inersa.cl",
+  // ⏸️ DESACTIVADO por ahora (vacío = el formulario no envía a ninguna parte).
+  // Para activarlo: poner aquí la casilla, ej. "jergash@inersa.cl" — el primer
+  // envío manda un correo de activación de FormSubmit; clic en "Activate" una vez.
+  leadsEmail: "",
 } as const;
 
 export const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`;

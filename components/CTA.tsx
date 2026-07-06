@@ -43,6 +43,12 @@ export default function CTA() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || state === "sending") return;
+    // Sin casilla de leads configurada, el formulario no envía nada
+    // (solo muestra confirmación). Ver lib/site.ts → leadsEmail.
+    if (!site.leadsEmail) {
+      setState("sent");
+      return;
+    }
     setState("sending");
     try {
       // FormSubmit: entrega el lead por correo sin backend propio.

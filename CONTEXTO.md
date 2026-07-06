@@ -57,8 +57,9 @@
 
 ### 🔴 Bloqueantes
 1. **Número de WhatsApp** — `lib/site.ts` → `whatsappNumber: "56912345678"` sigue siendo falso
-2. **Activar FormSubmit** — el PRIMER envío del formulario manda un correo de activación a
-   `jergash@inersa.cl`; hay que hacer clic en "Activate" una vez. Probar después en producción.
+2. **Formulario en pausa (decisión de Max 2026-07-05)** — `leadsEmail: ""` en `lib/site.ts`:
+   el formulario muestra confirmación pero NO envía a ninguna casilla. Para activarlo,
+   poner el correo ahí (el primer envío pide activación única de FormSubmit).
 3. **Confirmar correo público** — `contactEmail: "hola@vigix.ai"` (¿existe esa casilla?)
 
 ### 🟠 Importantes
