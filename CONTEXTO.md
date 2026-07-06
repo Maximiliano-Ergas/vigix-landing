@@ -1,106 +1,95 @@
 # Contexto del proyecto — Vigix.AI Landing Page
 
+> Última actualización: 2026-07-05 (auditoría completa + rediseño)
+
 ## Cuenta de GitHub
-- Usuario autenticado: **Maximiliano-Ergas** (vía `gh` CLI, token activo en keyring)
+- Usuario autenticado: **Maximiliano-Ergas** (vía `gh` CLI)
 - Repo de la app móvil: `Maximiliano-Ergas/Vigix--front` (React Native iOS, ya conectado a backend)
-- Repo de la landing: `Maximiliano-Ergas/vigix-landing` (creado en esta sesión)
+- Repo de la landing: `Maximiliano-Ergas/vigix-landing`
 
 ---
 
 ## Landing page — estado actual
-- **Código local:** `~/Developer/vigix-landing`
+- **Código local:** `~/Developer/vigix-landing` (clonado también en la MacBook Pro de Max)
 - **URL en vivo:** https://vigix-landing-1.vercel.app
 - **GitHub:** https://github.com/Maximiliano-Ergas/vigix-landing
 - **Dashboard Vercel:** https://vercel.com/maximiliano-ergas-projects/vigix-landing-1
-- **Stack:** Next.js 16 + Tailwind CSS
-- **Deploy:** manual vía `vercel --prod --yes` desde `~/Developer/vigix-landing`
-  - ⚠️ GitHub NO está conectado a Vercel para auto-deploy todavía — configurar en Settings → Git del dashboard de Vercel
+- **Stack:** Next.js 16 + Tailwind CSS 4 + framer-motion
+- **Deploy:** manual vía `vercel --prod --yes` (CLI instalado solo en la Mac original)
+  - ⚠️ GitHub NO está conectado a Vercel para auto-deploy — configurar en Settings → Git del dashboard
 
 ---
 
-## Estructura de archivos
-```
-~/Developer/vigix-landing/
-├── app/
-│   ├── globals.css       ← colores, animaciones CSS
-│   ├── layout.tsx        ← metadata SEO, fuente Geist
-│   └── page.tsx          ← ensambla todos los componentes
-└── components/
-    ├── Navbar.tsx         ← navbar fija con scroll effect
-    ├── Hero.tsx           ← hero con canvas de partículas + iPhone
-    ├── PhoneMockup.tsx    ← iPhone con pantalla de Eventos real de la app
-    ├── Features.tsx       ← 6 cards de funciones
-    ├── HowItWorks.tsx     ← 3 pasos + terminal animada  (id="servicio")
-    ├── Stats.tsx          ← contadores animados          (id="ofrecemos")
-    ├── CTA.tsx            ← contacto + FAQ               (id="contacto")
-    └── Footer.tsx         ← footer simple
-```
+## Arquitectura clave (post-auditoría 2026-07-05)
+- **`lib/site.ts`** — ÚNICA fuente de verdad de contacto/URLs (WhatsApp, emails, dominio). Editar ahí.
+- **`lib/faqs.ts`** — FAQs compartidas entre la UI y el JSON-LD de SEO.
+- **`app/globals.css`** — design tokens (`bg-surface`, `text-brand`, `border-line`…) y el
+  **gradiente de marca estandarizado** (`--gradient-brand`, clases `gradient-text` /
+  `bg-gradient-brand` / `border-gradient-brand`). No usar hex sueltos ni inventar gradientes.
+- **`components/Reveal.tsx`** — animaciones de scroll reutilizables (framer-motion),
+  respetan `prefers-reduced-motion`.
+- **`components/ChileFlag.tsx`** — bandera 🇨🇱 en SVG (el emoji se ve mal en Windows).
+- Favicon (`app/icon.svg`), imagen OG y apple-icon generadas en build.
+- Secciones: Navbar → Hero → Features (`#features`) → HowItWorks (`#servicio`) →
+  Stats (`#ofrecemos`) → **Pricing (`#planes`, cotización sin precios publicados)** →
+  CTA+FAQ (`#contacto`) → Footer.
 
 ---
 
-## Diseño — colores
-```
-background:        #111827
-surface:           #1F2937
-primary (azul):    #38BDF8
-primaryLight:      #7DD3FC
-primaryUltraLight: #0C2840
-textPrimary:       #F9FAFB
-textSecondary:     #9CA3AF
-online/green:      #10B981
-alert/red:         #EF4444
-border:            #374151
-```
+## Resuelto en auditoría 2026-07-05
+- ✅ Consistencia de colores (tokens) + gradiente estandarizado (feedback del socio)
+- ✅ Eliminados morados/índigos off-brand; paleta cian + semánticos
+- ✅ Animaciones smooth con framer-motion en todas las secciones
+- ✅ Bandera de Chile y sellos de confianza: de emojis → SVG/iconos lucide
+- ✅ Sección de planes con "Cotización a medida" (sin precios públicos, pedido del socio)
+- ✅ Menú hamburguesa móvil en Navbar
+- ✅ **Formulario de leads funcional** vía FormSubmit → envía a `leadsEmail` (lib/site.ts)
+- ✅ Favicon de marca + imagen OG (el link ya no se ve feo al compartir) + apple-icon
+- ✅ SEO: metadataBase, twitter card, robots.txt, sitemap.xml, JSON-LD (Organization + FAQPage)
+- ✅ Vercel Analytics instalado (`@vercel/analytics`, componente en layout)
+- ✅ Headers de seguridad (nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy)
+- ✅ `prefers-reduced-motion` respetado en todas las animaciones
+- ✅ Canvas del Hero nítido en Retina (devicePixelRatio)
 
 ---
 
-## Navegación (Navbar)
-`Funciones` → `#features` | `Qué ofrecemos` → `#ofrecemos` | `Dudas` → `#contacto` | `Contáctanos` → `#contacto`
-
----
-
-## Secciones de la landing (en orden)
-1. **Navbar** — fija, se vuelve opaca al hacer scroll
-2. **Hero** — canvas de partículas, 3 stats con íconos, iPhone con pantalla de Eventos
-3. **Features** (`#features`) — 6 cards
-4. **HowItWorks** (`#servicio`) — 3 pasos + terminal mock
-5. **Stats** (`#ofrecemos`) — contadores animados
-6. **CTA + FAQ** (`#contacto`) — WhatsApp + email + formulario + 6 preguntas FAQ
-7. **Footer**
-
----
-
-## Pendientes críticos (en orden de prioridad)
+## Pendientes
 
 ### 🔴 Bloqueantes
-1. **Número de WhatsApp falso** — en `CTA.tsx`: `const WHATSAPP_NUMBER = "56912345678"` → reemplazar con número real
-2. **Correo de contacto** — `const CONTACT_EMAIL = "hola@vigix.ai"` → confirmar o cambiar a `jergash@inersa.cl`
-3. **Formulario no envía nada** — `handleSubmit` en `CTA.tsx` solo muestra "¡Listo!" localmente, no manda el lead. Conectar a Formspree, Resend o similar
-4. **Sin menú hamburguesa en móvil** — navbar oculta links en mobile (`hidden md:flex`) sin alternativa
+1. **Número de WhatsApp** — `lib/site.ts` → `whatsappNumber: "56912345678"` sigue siendo falso
+2. **Activar FormSubmit** — el PRIMER envío del formulario manda un correo de activación a
+   `jergash@inersa.cl`; hay que hacer clic en "Activate" una vez. Probar después en producción.
+3. **Confirmar correo público** — `contactEmail: "hola@vigix.ai"` (¿existe esa casilla?)
 
 ### 🟠 Importantes
-5. **Métricas inventadas en Stats** — 99.2%, <2s, 87% aparecen en `Stats.tsx`. Respaldar con datos reales o suavizar
-6. **Sin prueba social** — no hay testimonios, logos de clientes ni "ya protegemos X locales"
-7. **Sin precio o señal de precio** — las PyMEs lo primero que buscan
-8. **Sin política de privacidad** — importante para producto de vigilancia con video (Ley 19.628 Chile)
+4. **Métricas en Stats** — 99.2%, <2s, 87% sin respaldo real todavía
+5. **Sin prueba social** — testimonios, logos de clientes, "ya protegemos X locales"
+6. **Sin política de privacidad** — Ley 19.628 (y nueva 21.719) para producto con video
+7. **Dominio propio** — comprado pero no conectado; al conectarlo actualizar `lib/site.ts` → `url`
 
-### 🟡 Mejoras menores
-9. **Sin favicon ni imagen OG** — el link se ve feo al compartir por WhatsApp/redes
-10. **Dominio propio** — el usuario tiene dominio pero no lo ha conectado aún
-11. **Sin analítica** — agregar Vercel Analytics (1 línea)
-12. **Animaciones sin `prefers-reduced-motion`**
+### 🟡 Menores
+8. Conectar GitHub ↔ Vercel para auto-deploy
 
 ---
 
-## Cómo deployar (mientras no esté conectado a GitHub)
+## Alpha III (Carabineros) — investigado 2026-07-05
+Para conectar Vigix a Alpha III (despacho de patrullas) **no hay API pública**; el acceso es
+regulatorio: hay que ser Central Receptora de Alarmas (CRA) autorizada bajo la **Ley 21.659**
+(Subsecretaría de Prevención del Delito, vigente nov-2025).
+- **Opción recomendada (corto plazo):** alianza B2B con una CRA ya homologada
+  (Vigia, Viewcam, APRESER, Federal) — Vigix pone la IA, la CRA la conexión legal.
+- **Mediano plazo:** constituir empresa de seguridad electrónica propia con CRA.
+- **Alternativa:** integrarse a SITIA (sitia.gob.cl), plataforma estatal de IA.
+
+---
+
+## Cómo deployar
 ```bash
 cd ~/Developer/vigix-landing
-# hacer cambios...
 git add -A && git commit -m "descripción"
 git push origin main
-vercel --prod --yes
+vercel --prod --yes   # solo desde la Mac original (CLI autenticado ahí)
 ```
-El `gh` CLI y `vercel` CLI ya están autenticados en la Mac original.
 
 ---
 
@@ -110,10 +99,11 @@ El `gh` CLI y `vercel` CLI ya están autenticados en la Mac original.
 - **Login demo:** ver credenciales en el CLAUDE.md del repo `Vigix--front` (privado)
 - **Video en vivo:** WebRTC WHEP vía `relay.vigix.cl`
 - **Idioma UI:** español de Chile
-- **Dev principal:** Maximiliano-Ergas (Max)
+- **Dev principal:** Maximiliano-Ergas (Max) · socio da feedback de diseño
 - **Email del usuario:** `jergash@inersa.cl`
 
 ---
 
 ## Cómo usar este archivo en una nueva sesión de Claude
-Pega el contenido de este archivo al inicio del chat y Claude tendrá todo el contexto necesario para continuar el trabajo sin preguntas.
+Pega el contenido de este archivo al inicio del chat (o pide leerlo del repo) y Claude tendrá
+todo el contexto para continuar sin preguntas.

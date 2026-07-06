@@ -1,29 +1,32 @@
 import { Shield } from "lucide-react";
+import ChileFlag from "./ChileFlag";
+import { site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0D1117] border-t border-[#1F2937] px-6 py-12">
+    <footer className="bg-bg-deep border-t border-surface px-6 py-12">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Shield className="w-6 h-6 text-[#38BDF8]" />
+            <Shield className="w-6 h-6 text-brand" />
             <span className="text-lg font-bold">
-              Vigix<span className="text-[#38BDF8]">.AI</span>
+              Vigix<span className="text-brand">.AI</span>
             </span>
           </div>
 
-          <p className="text-[#6B7280] text-sm text-center">
-            Seguridad inteligente para PyMEs en Chile · Hecho en Santiago 🇨🇱
+          <p className="text-ink-muted text-sm text-center flex items-center gap-1.5">
+            Seguridad inteligente para PyMEs en Chile · Hecho en Santiago
+            <ChileFlag size={16} />
           </p>
 
-          <div className="flex items-center gap-4 text-sm text-[#6B7280]">
-            <a href="mailto:hola@vigix.ai" className="hover:text-[#38BDF8] transition-colors">
-              hola@vigix.ai
+          <div className="flex items-center gap-4 text-sm text-ink-muted">
+            <a href={`mailto:${site.contactEmail}`} className="hover:text-brand transition-colors">
+              {site.contactEmail}
             </a>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-[#1F2937] text-center text-xs text-[#4B5563]">
+        <div className="mt-8 pt-8 border-t border-surface text-center text-xs text-ink-faint">
           © {new Date().getFullYear()} Vigix.AI — Todos los derechos reservados
         </div>
       </div>
