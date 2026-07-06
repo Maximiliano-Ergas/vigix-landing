@@ -115,13 +115,15 @@ export default function CTA() {
             <MessageCircle className="w-5 h-5" />
             Escríbenos por WhatsApp
           </a>
-          <a
-            href={`mailto:${site.contactEmail}?subject=Consulta%20sobre%20Vigix.AI`}
-            className="group flex items-center justify-center gap-2 bg-surface border border-line text-white font-semibold px-7 py-4 rounded-full hover:border-brand/50 hover:bg-surface-2 transition-all duration-200 w-full sm:w-auto"
-          >
-            <Mail className="w-5 h-5 text-brand" />
-            Escríbenos un correo
-          </a>
+          {site.contactEmail && (
+            <a
+              href={`mailto:${site.contactEmail}?subject=Consulta%20sobre%20Vigix.AI`}
+              className="group flex items-center justify-center gap-2 bg-surface border border-line text-white font-semibold px-7 py-4 rounded-full hover:border-brand/50 hover:bg-surface-2 transition-all duration-200 w-full sm:w-auto"
+            >
+              <Mail className="w-5 h-5 text-brand" />
+              Escríbenos un correo
+            </a>
+          )}
         </div>
 
         {/* Lead form */}

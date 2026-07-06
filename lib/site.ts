@@ -15,8 +15,11 @@ export const site = {
   whatsappMessage:
     "Hola, tengo dudas sobre Vigix.AI y me gustaría más información.",
 
-  // Correo público de contacto (mostrado en la página)
-  contactEmail: "hola@vigix.ai",
+  // Correo público de contacto (mostrado en la página).
+  // ⏸️ VACÍO por ahora = se ocultan el botón de correo y el mail del footer.
+  // OJO: "hola@vigix.ai" NO existe todavía (el dominio no tiene registros MX
+  // al 2026-07-05) — no publicarlo hasta tener la casilla real creada.
+  contactEmail: "",
 
   // Correo que RECIBE los leads del formulario (puede ser distinto al público).
   // ⏸️ DESACTIVADO por ahora (vacío = el formulario no envía a ninguna parte).

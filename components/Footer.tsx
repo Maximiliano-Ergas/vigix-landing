@@ -19,11 +19,13 @@ export default function Footer() {
             <ChileFlag size={16} />
           </p>
 
-          <div className="flex items-center gap-4 text-sm text-ink-muted">
-            <a href={`mailto:${site.contactEmail}`} className="hover:text-brand transition-colors">
-              {site.contactEmail}
-            </a>
-          </div>
+          {site.contactEmail && (
+            <div className="flex items-center gap-4 text-sm text-ink-muted">
+              <a href={`mailto:${site.contactEmail}`} className="hover:text-brand transition-colors">
+                {site.contactEmail}
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="mt-8 pt-8 border-t border-surface text-center text-xs text-ink-faint">

@@ -60,7 +60,9 @@
 2. **Formulario en pausa (decisión de Max 2026-07-05)** — `leadsEmail: ""` en `lib/site.ts`:
    el formulario muestra confirmación pero NO envía a ninguna casilla. Para activarlo,
    poner el correo ahí (el primer envío pide activación única de FormSubmit).
-3. **Confirmar correo público** — `contactEmail: "hola@vigix.ai"` (¿existe esa casilla?)
+3. **Correo público oculto** — verificado 2026-07-05: `vigix.ai` NO tiene registros MX,
+   o sea `hola@vigix.ai` no puede recibir correos. El botón de email y el mail del footer
+   están ocultos (`contactEmail: ""`). Crear la casilla real y ponerla en `lib/site.ts`.
 
 ### 🟠 Importantes
 4. **Métricas en Stats** — 99.2%, <2s, 87% sin respaldo real todavía
