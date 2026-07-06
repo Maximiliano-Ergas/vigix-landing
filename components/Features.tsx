@@ -1,6 +1,9 @@
 "use client";
 import { Eye, Zap, Smartphone, ShieldCheck, Video, Bell } from "lucide-react";
+import Reveal, { RevealStagger, RevealItem } from "./Reveal";
 
+// Paleta restringida y on-brand: cian de marca + colores semánticos
+// (amarillo = velocidad, verde = en vivo, rojo = alerta). Sin morados sueltos.
 const features = [
   {
     icon: Eye,
@@ -32,8 +35,8 @@ const features = [
   },
   {
     icon: Smartphone,
-    color: "#A78BFA",
-    bg: "#1E1040",
+    color: "#38BDF8",
+    bg: "#0C2840",
     title: "App nativa para iPhone",
     desc: "Control total desde su bolsillo. Dashboard, cámaras, eventos e instrucciones personalizadas por cámara, todo en un lugar.",
   },
@@ -51,36 +54,35 @@ export default function Features() {
     <section id="features" className="py-28 px-6 relative">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_50%,rgba(56,189,248,0.04),transparent)]" />
       <div className="max-w-6xl mx-auto relative">
-        <div className="text-center mb-16">
-          <span className="text-[#38BDF8] text-sm font-semibold tracking-widest uppercase">
+        <Reveal className="text-center mb-16">
+          <span className="text-brand text-sm font-semibold tracking-widest uppercase">
             Funciones
           </span>
           <h2 className="text-4xl lg:text-5xl font-black mt-3 mb-4">
             Todo lo que necesita,{" "}
             <span className="gradient-text">nada que no necesita</span>
           </h2>
-          <p className="text-[#9CA3AF] text-lg max-w-xl mx-auto">
+          <p className="text-ink-soft text-lg max-w-xl mx-auto">
             Sin grabadoras complicadas, sin revisar horas de video. Solo alertas precisas cuando algo pasa.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <RevealStagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map(({ icon: Icon, color, bg, title, desc }) => (
-            <div
-              key={title}
-              className="group bg-[#1F2937] border border-[#374151] rounded-2xl p-6 hover:border-[#38BDF8]/40 hover:bg-[#243141] transition-all duration-300 hover:-translate-y-1"
-            >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
-                style={{ background: bg }}
-              >
-                <Icon className="w-6 h-6" style={{ color }} />
+            <RevealItem key={title} className="h-full">
+              <div className="group h-full bg-surface border border-line rounded-2xl p-6 hover:border-brand/40 hover:bg-surface-2 transition-all duration-300 hover:-translate-y-1">
+                <div
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+                  style={{ background: bg }}
+                >
+                  <Icon className="w-6 h-6" style={{ color }} />
+                </div>
+                <h3 className="text-white font-bold text-lg mb-2">{title}</h3>
+                <p className="text-ink-soft text-sm leading-relaxed">{desc}</p>
               </div>
-              <h3 className="text-white font-bold text-lg mb-2">{title}</h3>
-              <p className="text-[#9CA3AF] text-sm leading-relaxed">{desc}</p>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </RevealStagger>
       </div>
     </section>
   );

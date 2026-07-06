@@ -1,8 +1,43 @@
 @import "tailwindcss";
 
+/* ============================================================
+   DESIGN TOKENS — única fuente de verdad para colores y marca.
+   Usar siempre las clases de token (bg-surface, text-ink-soft,
+   border-line, text-brand…) en vez de hex sueltos.
+   ============================================================ */
+@theme {
+  /* Superficies (de más oscuro a más claro) */
+  --color-bg-deep: #0D1117;   /* secciones alternas */
+  --color-bg: #111827;        /* fondo base */
+  --color-surface: #1F2937;   /* cards */
+  --color-surface-2: #243141; /* hover de cards */
+  --color-line: #374151;      /* bordes */
+
+  /* Marca — familia cian/sky (sin morados off-brand) */
+  --color-brand: #38BDF8;
+  --color-brand-light: #7DD3FC;
+  --color-brand-deep: #0EA5E9;
+  --color-brand-tint: #0C2840; /* fondo tenue de la marca */
+
+  /* Texto (escala de grises consistente) */
+  --color-ink: #F9FAFB;
+  --color-ink-soft: #9CA3AF;
+  --color-ink-muted: #6B7280;
+  --color-ink-faint: #4B5563;
+
+  /* Semánticos — solo donde el color comunica significado */
+  --color-success: #10B981;
+  --color-warning: #FACC15;
+  --color-danger: #EF4444;
+}
+
 :root {
   --background: #111827;
   --foreground: #F9FAFB;
+
+  /* GRADIENTE DE MARCA ESTANDARIZADO — usar este, no inventar otros */
+  --gradient-brand: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 50%, #7DD3FC 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(14,165,233,0.15) 0%, rgba(56,189,248,0.12) 50%, rgba(125,211,252,0.10) 100%);
 }
 
 @theme inline {
@@ -12,13 +47,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  /* navegación suave al hacer clic en anclas (#features, #planes…) */
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+/* ============================================================
+   ANIMACIONES
+   ============================================================ */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-12px); }
@@ -44,31 +89,87 @@ body {
   50% { background-position: 100% 50%; }
 }
 
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
 .float-animation { animation: float 4s ease-in-out infinite; }
+
+/* Texto con gradiente de marca estandarizado */
 .gradient-text {
-  background: linear-gradient(135deg, #38BDF8, #818CF8, #38BDF8);
+  background: var(--gradient-brand);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradient-x 4s linear infinite;
+  color: transparent;
+  animation: gradient-x 5s ease infinite;
 }
+
+/* Fondo con gradiente de marca estandarizado */
+.bg-gradient-brand { background: var(--gradient-brand); }
+.bg-gradient-brand-soft { background: var(--gradient-brand-soft); }
+
+/* Borde con gradiente de marca (para cards destacadas) */
+.border-gradient-brand {
+  position: relative;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    var(--gradient-brand) border-box;
+  border: 1px solid transparent;
+}
+
 .pulse-ring::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #38BDF8;
+  background: var(--color-brand);
   animation: pulse-ring 2s ease-out infinite;
 }
+
 .scan-line {
   position: absolute;
   left: 0; right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #38BDF8, transparent);
+  background: linear-gradient(90deg, transparent, var(--color-brand), transparent);
   animation: scan-line 2.5s linear infinite;
   opacity: 0.7;
 }
+
 .blink { animation: blink-dot 1.5s ease-in-out infinite; }
-.glow-blue { box-shadow: 0 0 30px rgba(56, 189, 248, 0.3); }
-.glow-blue-text { text-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+
+/* @utility (no clase plana) para que funcionen las variantes
+   de Tailwind: hover:glow-blue, group-hover:glow-blue-text, etc. */
+@utility glow-blue {
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+}
+@utility glow-blue-text {
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+/* ============================================================
+   ACCESIBILIDAD — respetar a quien reduce el movimiento
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .float-animation,
+  .blink,
+  .scan-line,
+  .pulse-ring::after,
+  .gradient-text { animation: none !important; }
+  .gradient-text {
+    -webkit-text-fill-color: transparent;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}

@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vigix.AI — Landing Page
 
-## Getting Started
+Landing de [Vigix.AI](https://vigix-landing-1.vercel.app): seguridad con inteligencia artificial para PyMEs chilenas. Detección de personas, vehículos y movimiento en tiempo real, con alertas al iPhone en menos de 2 segundos.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, Turbopack) + **React 19**
+- **Tailwind CSS 4** con design tokens propios (ver `app/globals.css`)
+- **framer-motion** para animaciones de scroll (componente `Reveal`)
+- **lucide-react** para iconografía
+- **Vercel** (hosting + Analytics)
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # build de producción
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  layout.tsx            # metadata SEO, viewport, Analytics
+  page.tsx              # ensambla secciones + JSON-LD
+  globals.css           # design tokens, gradiente de marca, animaciones
+  icon.svg              # favicon de marca
+  opengraph-image.tsx   # imagen OG generada en build
+  apple-icon.tsx        # ícono iOS generado en build
+  robots.ts / sitemap.ts
+components/
+  Navbar, Hero, Features, HowItWorks, Stats, Pricing, CTA, Footer
+  Reveal.tsx            # animaciones de reveal reutilizables
+  ChileFlag.tsx         # bandera 🇨🇱 como SVG (consistente en todo dispositivo)
+lib/
+  site.ts               # ⚙️ contacto, URLs, WhatsApp — editar AQUÍ
+  faqs.ts               # preguntas frecuentes (UI + JSON-LD)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Configuración importante
 
-## Learn More
+Los datos de contacto viven en **`lib/site.ts`**:
 
-To learn more about Next.js, take a look at the following resources:
+- `whatsappNumber` — ⚠️ aún es un placeholder, reemplazar con el número real
+- `contactEmail` — correo público mostrado en la página
+- `leadsEmail` — casilla que recibe los leads del formulario (vía FormSubmit; requiere activación única por correo)
+- `url` — actualizar cuando se conecte el dominio propio
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+git push origin main      # GitHub (no conectado a Vercel aún)
+vercel --prod --yes       # deploy manual a producción
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Más contexto del proyecto en [CONTEXTO.md](./CONTEXTO.md).
