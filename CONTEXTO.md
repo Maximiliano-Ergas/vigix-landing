@@ -75,14 +75,83 @@
 
 ---
 
-## Alpha III (Carabineros) — investigado 2026-07-05
-Para conectar Vigix a Alpha III (despacho de patrullas) **no hay API pública**; el acceso es
-regulatorio: hay que ser Central Receptora de Alarmas (CRA) autorizada bajo la **Ley 21.659**
-(Subsecretaría de Prevención del Delito, vigente nov-2025).
-- **Opción recomendada (corto plazo):** alianza B2B con una CRA ya homologada
-  (Vigia, Viewcam, APRESER, Federal) — Vigix pone la IA, la CRA la conexión legal.
-- **Mediano plazo:** constituir empresa de seguridad electrónica propia con CRA.
-- **Alternativa:** integrarse a SITIA (sitia.gob.cl), plataforma estatal de IA.
+## Alpha III (Carabineros) — investigado 2026-07-05 / ampliado 2026-08-03
+
+**Decisión de Max (ago-2026): Vigix opera como servicio propio, SIN asociarse con
+ninguna central existente.** O sea: autorización propia como empresa de seguridad
+electrónica con CRA propia. Lo investigado a fondo (fuente primaria: Decreto 209 —
+Reglamento de la Ley 21.659, publicado 27-may-2025, texto completo desde BCN):
+
+### Hallazgo clave — el giro correcto existe y NO exige guardias
+El **Art. 76 del Decreto 209** define "empresa de seguridad electrónica" como giro
+legalmente distinto de la empresa de guardias/vigilantes. Cubre: instalar/mantener
+sistemas conectados a CRA, **operar esas centrales**, y disponer los medios para ello.
+→ Vigix puede autorizarse como puro software + monitoreo remoto, sin vigilantes
+armados, sin vehículos de patrullaje. No aplican los requisitos de vigilantes
+(seguro de vida 30 UF, chalecos, etc.).
+
+### Trámite
+- **Autoriza:** Subsecretaría de Prevención del Delito. **Fiscaliza:** Carabineros,
+  Prefectura de Seguridad Privada OS-10 (esquema dual, Art. 1).
+- **Plataforma:** segprivada.minsegpublica.gob.cl con ClaveÚnica. OJO: la plataforma
+  tiene plazo legal hasta ~28-nov-2026 para estar 100% operativa; puede que aún haya
+  pasos presenciales ante OS-10. Verificar al iniciar.
+- **Expediente (Arts. 51 y 77):** solicitud del rep. legal + nómina de personal y plan
+  de capacitación + ubicación de instalaciones y equipos + **protocolos de monitoreo,
+  comunicación y verificación firmados por el rep. legal Y por un asesor de seguridad
+  privada** + certificados sectoriales de los equipos (SEC, etc., Art. 81).
+- **Plazos:** informe de Carabineros 15 días → resolución Subsecretaría 20 días →
+  subsanar observaciones 5 días (si no, se da por desistida). Piso teórico ~5-6
+  semanas; realista **varios meses** armando el expediente.
+- **Vigencia:** 4 años; renovar con 30 días hábiles de anticipación.
+
+### Infraestructura — NO hay estándar técnico fijado
+Se buscó en las 83 páginas del reglamento: **no existe** exigencia tipo NFPA/UL-827,
+ni sala dedicada, ni redundancia eléctrica, ni N° mínimo de operadores. El Art. 49/50
+solo pide "medios humanos, materiales y técnicos" evaluados **caso a caso** por la
+Subsecretaría. → Una CRA liviana (cloud + software + operador con protocolos escritos)
+es defendible, pero la evaluación es discrecional. **Confirmar con la autoridad antes
+de invertir.**
+
+### Personal (Arts. 109-112, 85)
+Roles: técnico en seguridad privada, **operador de cámaras de televigilancia y alarmas**,
+instalador técnico. Cada persona se autoriza **individualmente** ante la Subsecretaría
+(mismos plazos, vigencia 4 años) con certificado de título o capacitación + requisitos
+del Art. 46 de la ley (sin condenas, etc.). No hay número mínimo fijado.
+⚠️ El dato de "acreditación digital de 3 años con QR" que circula en blogs comerciales
+**NO aparece en el reglamento** — es marketing, no norma.
+
+### Capital / garantías / seguros
+Búsqueda de texto completo: **cero** exigencia de capital mínimo o boleta de garantía
+para empresas de seguridad electrónica. El único seguro obligatorio es **seguro de vida
+para vigilantes/guardias armados** — no aplicaría a Vigix sin guardias. No se halló
+seguro de responsabilidad civil obligatorio (conviene contratarlo igual por negocio).
+
+### La obligación operativa que SÍ cambia el modelo (Art. 79)
+Toda activación debe verificarse antes de transmitir a Carabineros, por **al menos dos
+canales independientes** en tiempo real (botón de pánico, llamada al usuario, imágenes
+del sitio, concurrencia al lugar…). Excepción: basta **un** canal si por sí solo
+acredita razonablemente un acto delictivo — **aquí es donde la IA de Vigix es el activo
+diferenciador**. El Art. 44 de la ley hace responsable a la empresa por alarmas falsas
+no verificadas (falta menor, juzgado de policía local, denuncia de Carabineros).
+
+### Lo que NO está publicado (hay que preguntarlo directo)
+- **Protocolo técnico y homologación a Alpha III**: la palabra "Alpha" NO aparece ni una
+  vez en la ley ni el reglamento. Es normativa interna de Carabineros. Probablemente sea
+  un trámite adicional ante la Prefectura OS-10, separado de la autorización.
+  → **Acción: contactar directo a la Prefectura de Seguridad Privada OS-10.**
+- Costos del trámite e implementación: nada publicado (el trámite estatal probablemente
+  es gratuito, no confirmado).
+
+### Sin distinción casa vs. local comercial vs. strip center
+La ley regula por tipo de actividad de la empresa prestadora, no por tipo de cliente.
+Mismos requisitos para domicilios, locales y empresas.
+
+### Referencia de mercado
+**C.R.A. Chile** (crachile.com) — CRA autorizada (Res. 2642, 11-jul-2025) con monitoreo
+24/7, analítica de video, white-label y APIs (REST/WebSockets/MQTT). Modelo muy parecido
+al objetivo; sirve como benchmark competitivo. Curso UChile Derecho sobre Ley 21.659
+para capacitar al equipo directivo.
 
 ---
 
